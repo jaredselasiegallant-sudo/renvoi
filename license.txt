@@ -1,0 +1,27 @@
+Renvoi
+Copyright © 2026 GRIMS STUDIO. All rights reserved.
+
+This software and its accompanying files are proprietary and confidential.
+
+No part of this software may be reproduced, distributed, modified, reverse
+engineered, decompiled, disassembled, sublicensed, or transmitted in any form
+or by any means without the prior written permission of the copyright holder,
+except as expressly permitted by applicable law or by a separate written
+license agreement.
+
+The software is provided "as is", without warranty of any kind, express or
+implied, including but not limited to the warranties of merchantability,
+fitness for a particular purpose, and non-infringement. In no event shall the
+copyright holder be liable for any claim, damages, or other liability arising
+from the use of the software.
+
+Renvoi is an independent tool and is not affiliated with or endorsed by the
+Zotero project, the Corporation for Digital Scholarship, Elsevier, or
+Clarivate. Zotero, EndNote, and Mendeley are trademarks of their respective
+owners and are referenced only to describe compatibility.
+
+Third-party components are distributed under their own licenses, including
+Electron (MIT), Mammoth (BSD-2-Clause), and JSZip (MIT or GPLv3). Their license
+texts are included with the application.
+
+For licensing enquiries: GRIMS STUDIO.

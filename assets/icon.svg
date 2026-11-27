@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d4478"/>
+      <stop offset="1" stop-color="#0e2543"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" ry="224" fill="url(#bg)"/>
+  <text x="486" y="720" font-family="DejaVu Serif, Noto Serif, serif" font-weight="bold" font-size="700" fill="#ffffff" text-anchor="middle">R</text>
+  <text x="796" y="470" font-family="DejaVu Serif, Noto Serif, serif" font-weight="bold" font-size="300" fill="#f0a202" text-anchor="middle">&#8221;</text>
+</svg>
