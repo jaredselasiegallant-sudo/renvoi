@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Renvoi — Citation review for Microsoft Word</title>
+<title>Renvoi — Every citation, checked.</title>
 <meta name="description" content="Renvoi reads your Word .docx, finds author–date and numeric citations, matches them against Zotero, EndNote, or Mendeley, and saves a verified copy. Free for Windows 10 and 11.">
 <link rel="canonical" href="https://jaredselasiegallant-sudo.github.io/renvoi/">
 <meta name="robots" content="index,follow">
@@ -17,19 +17,23 @@
 <meta property="og:image" content="https://jaredselasiegallant-sudo.github.io/renvoi/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Renvoi — citation review for Microsoft Word, showing a document with matched citations">
+<meta property="og:image:alt" content="Renvoi — every citation, checked. A sample manuscript with 11 of 11 citations matched.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Renvoi — Every citation, checked.">
 <meta name="twitter:description" content="Review a Word document against Zotero, EndNote, or Mendeley, and save a verified copy.">
 <meta name="twitter:image" content="https://jaredselasiegallant-sudo.github.io/renvoi/assets/og-image.png">
 
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1620">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1724">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" as="image" href="assets/shot-review.webp" type="image/webp">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/shot-verified.webp" type="image/webp">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
 
 <script type="application/ld+json">
 {
@@ -42,7 +46,7 @@
   "softwareVersion": "1.0.0",
   "releaseNotes": "https://github.com/jaredselasiegallant-sudo/renvoi/releases",
   "downloadUrl": "https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest",
-  "softwareHelp": "https://jaredselasiegallant-sudo.github.io/renvoi/#faq",
+  "softwareHelp": "https://jaredselasiegallant-sudo.github.io/renvoi/docs.html",
   "fileSize": "107MB",
   "inLanguage": "en",
   "author": {
@@ -65,271 +69,474 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="./">
-      <img src="assets/icon.svg" alt="" width="30" height="30">
-      <span>Renvoi</span>
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Renvoi home">
+      <img src="assets/icon.svg" alt="" width="34" height="34">
+      <span class="brand-word">Renvoi</span>
     </a>
-    <nav class="nav" aria-label="Primary">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      <a href="#problem">The problem</a>
+      <a href="#walkthrough">How it works</a>
       <a href="#features">Features</a>
-      <a href="#how">How it works</a>
-      <a href="#screenshots">Screenshots</a>
+      <a href="#compatibility">Compatibility</a>
       <a href="#faq">FAQ</a>
+      <a class="nav-docs" href="docs.html">Documentation</a>
+      <a class="btn btn-primary btn-sm" href="#download">Download</a>
     </nav>
-    <a class="btn btn-primary btn-sm header-cta" href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">Download</a>
   </div>
 </header>
 
 <main id="main">
 
   <section class="hero">
-    <div class="wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">Windows 10 &amp; 11 · v1.0.0</p>
-        <h1>Every citation, checked.</h1>
+    <div class="wrap hero-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Citation review for Microsoft Word</p>
+        <h1>Every citation,<br><span class="accent">checked.</span></h1>
         <p class="lede">Renvoi reads your Word document, finds the citations, and matches them against Zotero, EndNote, or Mendeley — then saves a verified copy without touching the original.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">
             Download for Windows
-            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#how">See how it works</a>
+          <a class="btn btn-ghost" href="#walkthrough">See how it works</a>
         </div>
-        <p class="trust">Free · 64-bit · 107 MB · No account required</p>
+        <p class="hero-meta">Free · Windows 10 &amp; 11 · 64-bit · 107 MB</p>
+        <ul class="hero-points">
+          <li>No account</li>
+          <li>No upload</li>
+          <li>Original file untouched</li>
+        </ul>
       </div>
 
-      <figure class="hero-shot">
-        <picture>
-          <source srcset="assets/shot-review.webp" type="image/webp">
-          <img src="assets/shot-review.png" width="1440" height="940" alt="Renvoi reviewing a manuscript: 11 of 11 citations matched, with the document text and citation detail panel side by side." fetchpriority="high">
-        </picture>
-        <figcaption>Every citation matched, ready to export — 11 of 11 in this manuscript.</figcaption>
+      <figure class="hero-figure reveal">
+        <div class="shot-frame">
+          <picture>
+            <source srcset="assets/shot-verified.webp" type="image/webp">
+            <img src="assets/shot-verified.png" width="1440" height="940" alt="Renvoi's review window showing a sample manuscript with all 11 citations matched, a green ready-to-export banner, and the saved-copy confirmation." fetchpriority="high">
+          </picture>
+        </div>
+        <figcaption>
+          <span class="fig-label">Figure 1</span>
+          A sample manuscript after review: 11 of 11 citations matched against a 1,284-item Zotero library.
+          <span class="fig-note">Sample data, not a real study.</span>
+        </figcaption>
       </figure>
     </div>
   </section>
 
-  <div class="compat">
-    <div class="wrap">
-      <span class="compat-label">Works with</span>
-      <span class="compat-name">Zotero</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="compat-name">EndNote</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="compat-name">Mendeley</span>
-      <span class="dot" aria-hidden="true"></span>
-      <span class="compat-note">Reads your library locally — no API key for Zotero desktop</span>
+  <div class="ledger" aria-label="At a glance">
+    <div class="wrap ledger-inner">
+      <p class="ledger-item"><span class="num">01</span><span><strong>Reads</strong> the .docx and its reference list, on your machine</span></p>
+      <p class="ledger-item"><span class="num">02</span><span><strong>Matches</strong> against Zotero, EndNote, or Mendeley</span></p>
+      <p class="ledger-item"><span class="num">03</span><span><strong>Writes</strong> CSL, Cite-O-Matic, or EndNote braces</span></p>
     </div>
   </div>
 
-  <section class="section" id="features">
+  <section class="section section-surface" id="problem">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Features</p>
-        <h2>Built for the final pass</h2>
-        <p>Renvoi is designed around the part of formatting that actually goes wrong: the citation that almost matched, and the one that was never linked at all.</p>
+      <header class="section-head">
+        <p class="section-index"><strong>01</strong> / The problem</p>
+        <div class="head-body">
+          <h2>The last pass is the one that gets skipped.</h2>
+          <p>The argument is finished. The sources are real. What is left is the unglamorous work of making every citation point at the right record — and that is exactly where a manuscript usually breaks. A thesis chapter, a journal submission, a grant report: the document changes, the failure mode does not.</p>
+        </div>
+      </header>
+
+      <div class="problem-grid">
+        <div class="problem-list">
+          <article class="problem-item">
+            <span class="n">01</span>
+            <div>
+              <h3>A near match passes as a match</h3>
+              <p>Two authors with the same surname, a familiar year, a title that is almost right. A heuristic can pair the wrong item with a citation, and nothing in Word tells you it happened.</p>
+            </div>
+          </article>
+          <article class="problem-item">
+            <span class="n">02</span>
+            <div>
+              <h3>Unlinked citations hide in plain sight</h3>
+              <p>Citations typed by hand, pasted from a co-author, or imported from another tool are not fields. They look correct on the page but will never refresh with the rest of the document.</p>
+            </div>
+          </article>
+          <article class="problem-item">
+            <span class="n">03</span>
+            <div>
+              <h3>The copy is checked after submission</h3>
+              <p>Exporting a linked copy is the moment when missing fields, stale links, and a mismatched bibliography become visible. By then, the deadline has usually passed.</p>
+            </div>
+          </article>
+        </div>
+
+        <figure class="problem-figure">
+          <div class="shot-frame">
+            <picture>
+              <source srcset="assets/shot-blocked.webp" type="image/webp">
+              <img src="assets/shot-blocked.png" width="1440" height="940" alt="Renvoi blocking export at 8 of 11 citations, with the three unmatched citations highlighted in amber in the manuscript." loading="lazy">
+            </picture>
+          </div>
+          <figcaption>
+            <span class="fig-label">Figure 2</span>
+            Export is blocked at 8 of 11 until the three amber citations are resolved.
+            <span class="fig-note">Sample data.</span>
+          </figcaption>
+        </figure>
       </div>
+    </div>
+  </section>
 
-      <div class="grid grid-3">
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9L19 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5z"/><path d="M14 4v5h5"/><circle cx="11" cy="13.5" r="2.3"/><path d="m12.7 15.2 2 2"/></svg>
+  <span class="anchor-alias" id="how" aria-hidden="true"></span>
+  <span class="anchor-alias" id="screenshots" aria-hidden="true"></span>
+
+  <section class="section section-ink" id="walkthrough">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-index"><strong>02</strong> / How it works</p>
+        <div class="head-body">
+          <h2>From an unlinked draft to a copy your plugin can refresh.</h2>
+          <p>Four steps, one window. Renvoi keeps the manuscript, the citation list, and the library record in view at the same time, so a decision never depends on memory.</p>
+        </div>
+      </header>
+
+      <div class="walk-grid" data-tabs>
+        <div class="walk-tabs" role="tablist" aria-label="The four steps" aria-orientation="vertical">
+          <button class="walk-tab" type="button" role="tab" id="tab-1" aria-controls="panel-1" aria-selected="true" data-tab>
+            <span class="t-num">01</span>
+            <span><span class="t-title">Open the manuscript</span><span class="t-sub">Read the .docx locally</span></span>
+          </button>
+          <button class="walk-tab" type="button" role="tab" id="tab-2" aria-controls="panel-2" aria-selected="false" tabindex="-1" data-tab>
+            <span class="t-num">02</span>
+            <span><span class="t-title">Review the matches</span><span class="t-sub">See what was linked</span></span>
+          </button>
+          <button class="walk-tab" type="button" role="tab" id="tab-3" aria-controls="panel-3" aria-selected="false" tabindex="-1" data-tab>
+            <span class="t-num">03</span>
+            <span><span class="t-title">Fix what didn't match</span><span class="t-sub">Search and relink</span></span>
+          </button>
+          <button class="walk-tab" type="button" role="tab" id="tab-4" aria-controls="panel-4" aria-selected="false" tabindex="-1" data-tab>
+            <span class="t-num">04</span>
+            <span><span class="t-title">Save a verified copy</span><span class="t-sub">Write and reopen</span></span>
+          </button>
+        </div>
+
+        <div class="walk-panels">
+          <div class="walk-panel" role="tabpanel" id="panel-1" aria-labelledby="tab-1" tabindex="0">
+            <div class="walk-copy">
+              <p class="step-kicker">Step 01</p>
+              <h3>Start where your library lives.</h3>
+              <p>Connect to Zotero running on the same PC, or import a RIS export from EndNote or Mendeley. Renvoi reads the document text and its reference list from disk.</p>
+              <ul>
+                <li>No account and no upload</li>
+                <li>Author–date, narrative, and numeric citations</li>
+                <li>Reference list parsed alongside the text</li>
+              </ul>
+            </div>
+            <figure class="walk-figure">
+              <div class="shot-frame">
+                <picture>
+                  <source srcset="assets/shot-welcome.webp" type="image/webp">
+                  <img src="assets/shot-welcome.png" width="1440" height="640" alt="Renvoi's start screen, offering a local Zotero connection or a RIS library import." loading="lazy">
+                </picture>
+              </div>
+              <figcaption><span class="fig-label">Figure 3</span> The start screen. Zotero 7 can be read directly; other managers export a RIS file.</figcaption>
+            </figure>
           </div>
-          <h3>Finds the citations</h3>
-          <p>Author–date, narrative, and numeric styles are all detected — including multi-citation parentheses like <em>(Smith, 2021; Okafor &amp; Mensah, 2019)</em>.</p>
+
+          <div class="walk-panel" role="tabpanel" id="panel-2" aria-labelledby="tab-2" tabindex="0">
+            <div class="walk-copy">
+              <p class="step-kicker">Step 02</p>
+              <h3>See every citation and what it points to.</h3>
+              <p>Each citation is listed with a status and the library item Renvoi linked it to. Matched citations are blue. The ones that still need a decision are amber and counted at the top.</p>
+              <ul>
+                <li>A confidence score for every suggestion</li>
+                <li>Queue rows for matched and unmatched citations</li>
+                <li>Click a row to inspect the source record</li>
+              </ul>
+            </div>
+            <figure class="walk-figure">
+              <div class="shot-frame">
+                <picture>
+                  <source srcset="assets/shot-queue.webp" type="image/webp">
+                  <img src="assets/shot-queue.png" width="1440" height="435" alt="The citation queue, with one row per citation showing its number, status, linked reference, and year." loading="lazy">
+                </picture>
+              </div>
+              <figcaption><span class="fig-label">Figure 4</span> The citation queue: one row per citation, with status and linked item. <span class="fig-note">Sample data.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="walk-panel" role="tabpanel" id="panel-3" aria-labelledby="tab-3" tabindex="0">
+            <div class="walk-copy">
+              <p class="step-kicker">Step 03</p>
+              <h3>Overrule the match when it is wrong.</h3>
+              <p>Search the library by author or title, compare the candidates, and relink the citation. A manual choice counts as matched, and the document you opened stays read-only.</p>
+              <ul>
+                <li>Search the library already loaded</li>
+                <li>Check the DOI, item type, and Zotero key</li>
+                <li>Amber clears as soon as the link is made</li>
+              </ul>
+            </div>
+            <figure class="walk-figure">
+              <div class="shot-frame">
+                <picture>
+                  <source srcset="assets/shot-relink.webp" type="image/webp">
+                  <img src="assets/shot-relink.png" width="1440" height="1300" alt="An unmatched citation open in the detail panel, with a library search and a list of candidate references." loading="lazy">
+                </picture>
+              </div>
+              <figcaption><span class="fig-label">Figure 5</span> An unmatched citation with the library search open. <span class="fig-note">Sample data.</span></figcaption>
+            </figure>
+          </div>
+
+          <div class="walk-panel" role="tabpanel" id="panel-4" aria-labelledby="tab-4" tabindex="0">
+            <div class="walk-copy">
+              <p class="step-kicker">Step 04</p>
+              <h3>Write the copy, then check it.</h3>
+              <p>Choose Zotero, Mendeley, or EndNote output. Renvoi writes a new file beside the original, reopens it to confirm the citation fields, and reports how many it embedded.</p>
+              <ul>
+                <li>The original .docx is never modified</li>
+                <li>Fields are reopened and verified</li>
+                <li>Zotero CSL, Cite-O-Matic, or EndNote braces</li>
+              </ul>
+            </div>
+            <figure class="walk-figure">
+              <div class="shot-frame">
+                <picture>
+                  <source srcset="assets/shot-verified.webp" type="image/webp">
+                  <img src="assets/shot-verified.png" width="1440" height="940" alt="Renvoi reporting that 11 of 11 Zotero citations were saved, with a green ready-to-export banner." loading="lazy">
+                </picture>
+              </div>
+              <figcaption><span class="fig-label">Figure 6</span> 11 of 11 fields written and verified; the new copy is saved beside the original. <span class="fig-note">Sample data.</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper" id="features">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="section-index"><strong>03</strong> / Features</p>
+        <div class="head-body">
+          <h2>Built around the citation that almost matched.</h2>
+          <p>Not a reference manager, and not a Word replacement. Renvoi does the one job that falls between them: checking that the citations in this document point at the right records before you hand it in.</p>
+        </div>
+      </header>
+
+      <div class="feature-grid">
+        <article class="feature feature-a">
+          <span class="f-num">01 / Detection</span>
+          <div class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9L19 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-12A1.5 1.5 0 0 1 4 18.5z"/><path d="M14 4v5h5"/><circle cx="11" cy="13.5" r="2.3"/><path d="m12.7 15.2 2 2"/></svg>
+          </div>
+          <h3>Finds citations in the forms people actually use</h3>
+          <p>Author–date, narrative, numeric, and multi-citation parentheses are all detected, along with the reference list underneath them.</p>
+          <div class="citation-sample" aria-hidden="true">
+            <span class="sample-label">Detected in a sample paragraph</span>
+            Evidence from West Africa suggests that community-based programmes reduce neonatal mortality <mark>(Okafor &amp; Mensah, 2019)</mark>. <mark>Adjei et al. (2020)</mark> report similar gains. Funding remains uneven <mark class="amber">[5]</mark>.
+          </div>
         </article>
 
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/><path d="M10 7h3a4 4 0 0 1 4 4v3"/></svg>
-          </div>
-          <h3>Matches your library</h3>
-          <p>Connects to the Zotero desktop library on your machine, or imports a RIS export from EndNote or Mendeley. Nothing to install on the web.</p>
+        <article class="feature feature-b">
+          <span class="f-num">02 / Library</span>
+          <h3>Matches the library you already have</h3>
+          <p>Read Zotero 7 on the same computer, or import a RIS export from EndNote or Mendeley. There is no second library to maintain.</p>
         </article>
 
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 21 20H3z"/><path d="M12 10v4"/><circle cx="12" cy="17.2" r=".7" fill="currentColor" stroke="none"/></svg>
-          </div>
-          <h3>Shows what needs work</h3>
-          <p>Unmatched citations are highlighted in amber and counted at the top, so you can see the remaining work at a glance instead of hunting through pages.</p>
+        <article class="feature feature-c">
+          <span class="f-num">03 / Triage</span>
+          <h3>Shows the work that remains</h3>
+          <p>Unmatched citations stay amber and are counted at the top of the window. You can see the size of the job without hunting through pages.</p>
         </article>
 
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h11l-3-3"/><path d="M20 15H9l3 3"/></svg>
-          </div>
-          <h3>Fix any match</h3>
-          <p>When the suggestion is wrong, search your library by author or title and pick the right reference yourself. Manual links count as matched.</p>
+        <article class="feature feature-d">
+          <span class="f-num">04 / Control</span>
+          <h3>Lets you overrule the match</h3>
+          <p>Search by author or title, compare candidates, and relink by hand. A considered manual link is treated as matched, because it is.</p>
         </article>
 
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6v5.6c0 4.2-2.9 7.3-7 8.9-4.1-1.6-7-4.7-7-8.9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg>
-          </div>
-          <h3>Verified export</h3>
-          <p>Writes Zotero CSL fields, legacy Mendeley Cite-O-Matic fields, or EndNote temporary citations — and reopens the copy to check the fields before saving.</p>
+        <article class="feature feature-e">
+          <span class="f-num">05 / Output</span>
+          <h3>Writes fields your plugin can refresh</h3>
+          <p>Zotero CSL fields, legacy Mendeley Cite-O-Matic fields, or EndNote temporary citations — whichever your workflow already uses.</p>
         </article>
 
-        <article class="card">
-          <div class="icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="17" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></svg>
-          </div>
-          <h3>Stays on your machine</h3>
-          <p>No accounts, no cloud upload, no telemetry. Your document and library reads never leave your computer, and the original file is never modified.</p>
+        <article class="feature feature-f">
+          <span class="f-num">06 / Verification</span>
+          <h3>Reopens the copy before saying saved</h3>
+          <p>The new file is read back and its citation fields are counted before success is reported. The original document is never written to.</p>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section section-alt" id="how">
+  <section class="section section-surface" id="compatibility">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">How it works</p>
-        <h2>Three steps, one document</h2>
-        <p>From an unlinked draft to a copy your reference manager can refresh — usually in a few minutes.</p>
+      <header class="section-head">
+        <p class="section-index"><strong>04</strong> / Compatibility</p>
+        <div class="head-body">
+          <h2>One review, three reference managers.</h2>
+          <p>Renvoi does not replace Zotero, EndNote, or Mendeley. It prepares the document so the manager's own Word plugin can take over from a complete, consistent set of fields.</p>
+        </div>
+      </header>
+
+      <table class="compat-table">
+        <caption>Table 1. How each reference manager is read and written</caption>
+        <thead>
+          <tr>
+            <th scope="col">Workflow <span>Reference manager</span></th>
+            <th scope="col">Zotero <span>7 or newer</span></th>
+            <th scope="col">EndNote <span>RIS export</span></th>
+            <th scope="col">Mendeley <span>RIS export</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">How Renvoi reads it</th>
+            <td data-label="Zotero">The local Zotero API on <code>127.0.0.1:23119</code>, or the Zotero web API for a group library.</td>
+            <td data-label="EndNote">A RIS file exported from EndNote and imported into Renvoi.</td>
+            <td data-label="Mendeley">A RIS file exported from Mendeley Reference Manager and imported into Renvoi.</td>
+          </tr>
+          <tr>
+            <th scope="row">What the copy contains</th>
+            <td data-label="Zotero">CSL citation fields that the Zotero Word plugin can refresh.</td>
+            <td data-label="EndNote">Temporary citations in braces, resolved by <em>Update Citations and Bibliography</em> in EndNote.</td>
+            <td data-label="Mendeley">Legacy Cite-O-Matic <code>CSL_CITATION</code> fields.</td>
+          </tr>
+          <tr>
+            <th scope="row">Keep in mind</th>
+            <td data-label="Zotero">Enable <em>Allow other applications on this computer to communicate with Zotero</em>. No API key is needed for your own library.</td>
+            <td data-label="EndNote">EndNote must format the temporary citations before the document is final.</td>
+            <td data-label="Mendeley">The current Mendeley Cite add-in may not recognise the older plugin fields.</td>
+          </tr>
+          <tr>
+            <th scope="row">Bibliography</th>
+            <td data-label="Zotero">Generated by the Zotero plugin.</td>
+            <td data-label="EndNote">Generated by EndNote.</td>
+            <td data-label="Mendeley">Generated by the Mendeley plugin.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <dl class="glossary">
+        <div>
+          <dt>CSL</dt>
+          <dd>Citation Style Language — the open schema Zotero uses to store a citation's item data inside a Word field.</dd>
+        </div>
+        <div>
+          <dt>Cite-O-Matic</dt>
+          <dd>Mendeley's older Word plugin format. Its fields still carry CSL citation data, but newer add-ins may ignore them.</dd>
+        </div>
+        <div>
+          <dt>RIS</dt>
+          <dd>A plain-text exchange format for reference records. EndNote and Mendeley can both export it; Renvoi imports it.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section section-paper-deep" id="privacy">
+    <div class="wrap">
+      <div class="privacy-card">
+        <div>
+          <p class="section-index" style="color: rgba(244,239,228,.55)"><strong style="color:#9dc6e2">05</strong> / Privacy</p>
+          <h2 style="margin-top:14px">Nothing leaves your machine.</h2>
+          <p>There is no Renvoi server to send anything to. The document, the citation list, and the library records are read and written on the computer you are using.</p>
+          <p style="margin-top:14px"><a href="privacy.html">Read the privacy policy →</a></p>
+        </div>
+        <div class="flow" aria-label="Where your data goes">
+          <div class="flow-step"><span class="f-label">01</span><div><strong>Your .docx</strong><span>Opened where it already sits. Never modified.</span></div></div>
+          <div class="flow-step"><span class="f-label">02</span><div><strong>Renvoi on this PC</strong><span>Text, citations, and library records stay local.</span></div></div>
+          <div class="flow-step"><span class="f-label">03</span><div><strong>A new verified .docx</strong><span>Written beside the original, then reopened to check.</span></div></div>
+          <div class="flow-step is-blocked"><span class="f-label">—</span><div><strong>Cloud upload</strong><span>No document or library data is sent to Renvoi.</span></div></div>
+        </div>
       </div>
 
-      <div class="steps">
-        <div class="step">
-          <span class="step-num">01</span>
-          <h3>Open the document</h3>
-          <p>Drop in a <code>.docx</code>. Renvoi reads the text and lists every author–date and numeric citation it can find, alongside the reference list.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">02</span>
-          <h3>Review the matches</h3>
-          <p>Most citations are matched automatically with a confidence score. Click an amber one, search your library, and choose the right item.</p>
-        </div>
-        <div class="step">
-          <span class="step-num">03</span>
-          <h3>Save a verified copy</h3>
-          <p>Pick Zotero, Mendeley, or EndNote output. Renvoi writes a new file, reopens it to confirm the fields, and leaves your original untouched.</p>
-        </div>
+      <div class="privacy-points">
+        <article class="privacy-point">
+          <h3>No account</h3>
+          <p>Nothing to sign up for and nothing to sign in to. Install it and open a document.</p>
+        </article>
+        <article class="privacy-point">
+          <h3>No upload</h3>
+          <p>Document text and library records stay on disk. The only network calls are optional Zotero web API reads, if you configure them.</p>
+        </article>
+        <article class="privacy-point">
+          <h3>No telemetry</h3>
+          <p>No analytics, no crash reporting, no usage pings. This site has no trackers either.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section" id="screenshots">
+  <section class="section section-paper" id="download">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Screenshots</p>
-        <h2>The whole review in one window</h2>
-        <p>Document on the left, citation detail on the right. Nothing is hidden behind a modal or a second app.</p>
-      </div>
-
-      <div class="gallery">
-        <div class="gallery-col">
-          <a class="shot" href="assets/shot-welcome.png">
-            <picture>
-              <source srcset="assets/shot-welcome.webp" type="image/webp">
-              <img src="assets/shot-welcome.png" width="1440" height="640" alt="Renvoi start screen offering a Zotero connection or a RIS library import.">
-            </picture>
-            <span class="shot-cap"><strong>Start where your library lives</strong>Connect to Zotero, or import a RIS file from EndNote or Mendeley.</span>
-          </a>
-
-          <a class="shot" href="assets/shot-queue.png">
-            <picture>
-              <source srcset="assets/shot-queue.webp" type="image/webp">
-              <img src="assets/shot-queue.png" width="1440" height="435" alt="The review queue listing each citation, its match status, and the reference it was linked to.">
-            </picture>
-            <span class="shot-cap"><strong>Then check the queue</strong>Every citation, its status, and the reference it points to — in one table.</span>
-          </a>
+      <header class="section-head">
+        <p class="section-index"><strong>06</strong> / Download</p>
+        <div class="head-body">
+          <h2>Renvoi 1.0.0 for Windows.</h2>
+          <p>Free to use. Installs per user, so it does not need administrator rights. One installer, no bundled toolbars, no account step.</p>
         </div>
-
-        <div class="gallery-col">
-          <a class="shot" href="assets/shot-relink.png">
-            <picture>
-              <source srcset="assets/shot-relink.webp" type="image/webp">
-              <img src="assets/shot-relink.png" width="1440" height="1300" alt="An unmatched citation shown in amber with a search panel listing possible references.">
-            </picture>
-            <span class="shot-cap"><strong>Fix the ones that don't match</strong>Amber citations open a search panel with the closest candidates from your library.</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="download">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Download</p>
-        <h2>Renvoi 1.0.0 for Windows</h2>
-        <p>Free to use. Installs per-user, so it does not need administrator rights.</p>
-      </div>
+      </header>
 
       <div class="download-card">
         <div class="dl-main">
-          <p class="dl-version">Version 1.0.0 <span class="dl-date">released 26 November 2026</span></p>
-          <p class="dl-meta">Windows 10 or 11 · 64-bit · 107 MB installer</p>
+          <p class="dl-version">Version 1.0.0</p>
+          <p class="dl-meta">Released 26 November 2026 · Windows 10 or 11 · 64-bit · 107 MB installer · Free</p>
 
-          <div class="cta-row cta-row-left">
+          <div class="cta-row">
             <a class="btn btn-primary" href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">
-              Download installer
-              <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
+              Download for Windows
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0 4.5-4.5M12 15l-4.5-4.5M5 19h14"/></svg>
             </a>
             <a class="btn btn-ghost" href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/download/v1.0.0/Renvoi-1.0.0-win64.exe">Direct link</a>
           </div>
-
-          <p class="dl-note">The download opens the latest release on GitHub, where the installer is attached as a release asset.</p>
+          <p class="dl-note">The main button opens the latest release on GitHub, where the installer is attached as a release asset.</p>
 
           <h3 class="dl-sub">Requirements</h3>
           <ul class="check-list">
             <li>Windows 10 or Windows 11, 64-bit</li>
-            <li>About 250 MB of free disk space</li>
-            <li>Zotero 7 or newer for local library reads — or a RIS export from EndNote or Mendeley</li>
+            <li>About 400 MB of free disk space</li>
+            <li>Zotero 7 or newer for a direct local read — or a RIS export from EndNote or Mendeley</li>
+            <li>Microsoft Word for opening the linked copy</li>
           </ul>
         </div>
 
         <div class="dl-side">
           <h3 class="dl-sub">Checksum</h3>
-          <p class="dl-hint">SHA-256 of <code>Renvoi-1.0.0-win64.exe</code>. Verify before running:</p>
+          <p>SHA-256 of <code>Renvoi-1.0.0-win64.exe</code>. Verify it before running the installer:</p>
           <p class="hash">46a38bec8a93b6a0eae6d38120ebf764bd0438e5dedf5e83dcf6739facf76827</p>
-          <p class="dl-hint"><a href="SHA256.txt">Download SHA256.txt</a></p>
+          <p><a href="SHA256.txt">Download SHA256.txt</a></p>
 
-          <h3 class="dl-sub">Unsigned build</h3>
-          <p class="dl-hint">This release is not code-signed, so Windows SmartScreen may show “Unknown publisher”. Choose <strong>More info → Run anyway</strong>, and check the checksum above if you want to be sure of the file.</p>
+          <div class="unsigned">
+            <p><strong>Unsigned build.</strong> This release is not code-signed, so Windows SmartScreen may show “Unknown publisher”. Verify the checksum above before deciding whether to run it. If you proceed, Windows offers <strong>More info → Run anyway</strong>.</p>
+          </div>
+
+          <h3 class="dl-sub">Need help?</h3>
+          <p><a href="docs.html">Read the documentation</a> or <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">open an issue</a>.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="privacy">
+  <section class="section section-surface" id="faq">
     <div class="wrap">
-      <div class="section-head">
-        <p class="kicker">Privacy</p>
-        <h2>Nothing leaves your machine</h2>
-        <p>There is no server to send it to. Renvoi is a desktop app that reads files where they already are.</p>
-      </div>
-
-      <div class="grid grid-3">
-        <article class="card card-quiet">
-          <h3>No account</h3>
-          <p>Nothing to sign up for and nothing to sign in to. Install it and open a document.</p>
-        </article>
-        <article class="card card-quiet">
-          <h3>No upload</h3>
-          <p>Document text and library records stay on disk. The only network calls are optional reads from the Zotero web API, if you configure them.</p>
-        </article>
-        <article class="card card-quiet">
-          <h3>No telemetry</h3>
-          <p>No analytics, no crash reporting, no usage pings. The site you are reading this on has no trackers either.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section section-alt" id="faq">
-    <div class="wrap wrap-narrow">
-      <div class="section-head">
-        <p class="kicker">FAQ</p>
-        <h2>Questions before you install</h2>
-      </div>
+      <header class="section-head">
+        <p class="section-index"><strong>07</strong> / FAQ</p>
+        <div class="head-body">
+          <h2>Questions before you install.</h2>
+          <p>Short answers to the things people ask first. The <a href="docs.html">documentation</a> covers the rest, including Zotero setup and each export format.</p>
+        </div>
+      </header>
 
       <div class="faq">
+        <div class="faq-col">
         <details>
           <summary>Does Renvoi change my original document?</summary>
-          <p>No. Every export writes a new file next to the original. Renvoi reopens that copy to verify the citation fields before it reports success, and never writes to the file you opened.</p>
+          <p>No. Every export writes a new file beside the original. Renvoi reopens that copy to verify the citation fields before it reports success, and never writes to the file you opened.</p>
         </details>
 
         <details>
@@ -358,6 +565,8 @@
           <p>Not in this version. Renvoi reads and writes <code>.docx</code> files and targets Microsoft Word's field formats. Legacy binary <code>.doc</code> files should be saved as <code>.docx</code> first.</p>
         </details>
 
+        </div>
+        <div class="faq-col">
         <details>
           <summary>Is there a Mac or Linux version?</summary>
           <p>No. 1.0.0 is Windows only. The app is built with Electron, so other platforms are possible later, but they are not tested or supported yet.</p>
@@ -365,13 +574,29 @@
 
         <details>
           <summary>Why does Windows say “Unknown publisher”?</summary>
-          <p>The installer is not code-signed yet, so SmartScreen shows a warning for a new, low-reputation file. Click <strong>More info</strong>, then <strong>Run anyway</strong>. You can confirm the download with the SHA-256 checksum published on this page.</p>
+          <p>The installer is not code-signed yet, so SmartScreen shows a warning for a new, low-reputation file. Check the SHA-256 checksum published on this page first. If you decide to proceed, Windows offers <strong>More info → Run anyway</strong>. Renvoi will not ask you to disable SmartScreen or Windows Defender.</p>
         </details>
 
         <details>
           <summary>How accurate is the matching?</summary>
           <p>It is a heuristic that scores author, year, title, and reference-list entries. It is reliable for complete citations, but you should still review numeric citations, translated names, and documents without a reference list. That is what the review screen is for.</p>
         </details>
+
+        <details>
+          <summary>What file types can I open?</summary>
+          <p>Word <code>.docx</code> documents. Renvoi reads the document text and any reference list inside it. PDFs and legacy binary <code>.doc</code> files are not supported; save an older Word file as <code>.docx</code> first.</p>
+        </details>
+
+        <details>
+          <summary>Can I use it offline?</summary>
+          <p>Yes, with a local Zotero library or an imported RIS file. An internet connection is only needed if you choose the optional Zotero web API path, for example to reach a group library.</p>
+        </details>
+
+        <details>
+          <summary>How large a library can it read?</summary>
+          <p>Renvoi reads up to 10,000 items per library load and tells you if a library was capped. For most personal libraries that is the whole collection; the cap keeps a very large group library from stalling the review.</p>
+        </details>
+        </div>
       </div>
     </div>
   </section>
@@ -382,33 +607,36 @@
   <div class="wrap">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="./">
-          <img src="assets/icon.svg" alt="" width="30" height="30">
-          <span>Renvoi</span>
+        <a class="brand" href="./" aria-label="Renvoi home">
+          <img src="assets/icon.svg" alt="" width="34" height="34">
+          <span class="brand-word">Renvoi</span>
         </a>
         <p>Citation review for Microsoft Word. Built by Jared Selasie Gallant at GRIMS STUDIO.</p>
       </div>
 
       <nav class="footer-col" aria-label="Product">
         <h4>Product</h4>
+        <a href="#problem">The problem</a>
+        <a href="#walkthrough">How it works</a>
         <a href="#features">Features</a>
-        <a href="#how">How it works</a>
-        <a href="#screenshots">Screenshots</a>
+        <a href="#compatibility">Compatibility</a>
         <a href="#faq">FAQ</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="release-notes-1.0.0.md">Release notes</a>
+        <a href="SHA256.txt">SHA-256 checksum</a>
+        <a href="license.txt">License</a>
       </nav>
 
       <nav class="footer-col" aria-label="Downloads">
         <h4>Downloads</h4>
         <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">Latest release</a>
         <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases">All releases</a>
-        <a href="SHA256.txt">SHA-256 checksum</a>
-      </nav>
-
-      <nav class="footer-col" aria-label="Legal">
-        <h4>Legal</h4>
-        <a href="license.txt">License</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#faq">Trademarks</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">Report an issue</a>
       </nav>
     </div>
 

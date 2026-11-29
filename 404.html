@@ -9,37 +9,56 @@
 <!-- Absolute paths: GitHub Pages serves this file for any missing URL under /renvoi/. -->
 <link rel="icon" href="/renvoi/favicon.ico" sizes="48x48">
 <link rel="icon" href="/renvoi/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/renvoi/apple-touch-icon.png">
+<link rel="preload" href="/renvoi/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/renvoi/assets/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="stylesheet" href="/renvoi/styles.css">
-<style>
-  .notfound { min-height: 62vh; display: grid; place-items: center; padding: 80px 0; text-align: center; }
-  .notfound img { width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 24px; }
-  .notfound h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 12px; }
-  .notfound p { color: var(--muted); max-width: 46ch; margin: 0 auto; }
-  .notfound .cta-row { margin-top: 28px; }
-</style>
+<script src="/renvoi/site.js" defer></script>
 </head>
 <body>
 
-<header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/renvoi/">
-      <img src="/renvoi/assets/icon.svg" alt="" width="30" height="30">
-      <span>Renvoi</span>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="/renvoi/" aria-label="Renvoi home">
+      <img src="/renvoi/assets/icon.svg" alt="" width="34" height="34">
+      <span class="brand-word">Renvoi</span>
     </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      <a href="/renvoi/docs.html">Documentation</a>
+      <a href="/renvoi/privacy.html">Privacy</a>
+      <a class="btn btn-primary btn-sm" href="/renvoi/#download">Download</a>
+    </nav>
   </div>
 </header>
 
-<main class="notfound">
+<main id="main" class="notfound">
   <div class="wrap">
     <img src="/renvoi/assets/icon.svg" alt="" width="64" height="64">
-    <h1>This page isn’t here</h1>
-    <p>The link may be out of date, or the page may have moved. The download and the documentation are both on the home page.</p>
+    <p class="eyebrow" style="justify-content:center">Error 404</p>
+    <h1>This page isn’t here.</h1>
+    <p>The link may be out of date, or the page may have moved. The download and the documentation are both still on the home page.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="/renvoi/">Back to Renvoi</a>
-      <a class="btn btn-ghost" href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">Latest release</a>
+      <a class="btn btn-ghost" href="/renvoi/docs.html">Read the documentation</a>
     </div>
   </div>
 </main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-bottom" style="border-top:0;padding-top:0">
+      <p>© 2026 GRIMS STUDIO. Renvoi is proprietary software. All rights reserved.</p>
+      <p>Independent tool. Not affiliated with or endorsed by the Zotero project, Elsevier, or Clarivate.</p>
+    </div>
+  </div>
+</footer>
 
 </body>
 </html>

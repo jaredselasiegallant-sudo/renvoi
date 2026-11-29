@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Documentation — Renvoi</title>
+<meta name="description" content="How to install Renvoi, connect Zotero or import a RIS library, review citations, fix a match, and save a verified Word copy.">
+<link rel="canonical" href="https://jaredselasiegallant-sudo.github.io/renvoi/docs.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Renvoi">
+<meta property="og:title" content="Documentation — Renvoi">
+<meta property="og:description" content="Install, connect a library, review citations, and save a verified Word copy.">
+<meta property="og:url" content="https://jaredselasiegallant-sudo.github.io/renvoi/docs.html">
+<meta property="og:image" content="https://jaredselasiegallant-sudo.github.io/renvoi/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1724">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Renvoi home">
+      <img src="assets/icon.svg" alt="" width="34" height="34">
+      <span class="brand-word">Renvoi</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      <a href="index.html#problem">The problem</a>
+      <a href="index.html#walkthrough">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#compatibility">Compatibility</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="nav-docs" href="docs.html" aria-current="page">Documentation</a>
+      <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Documentation</p>
+      <h1>Using Renvoi</h1>
+      <p>Install the app, connect the library you already use, and take a Word document from an unlinked draft to a verified copy. This page covers the whole path, including the parts that usually need a second look.</p>
+      <p class="page-meta">Version 1.0.0 · Updated 27 November 2026</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <a href="#before">Before you start</a>
+      <a href="#install">Install</a>
+      <a href="#library">Connect a library</a>
+      <a href="#open">Open a document</a>
+      <a href="#review">Review the queue</a>
+      <a href="#fix">Fix a match</a>
+      <a href="#export">Choose an export</a>
+      <a href="#verify">What “verified” means</a>
+      <a href="#troubleshooting">Troubleshooting</a>
+      <a href="#privacy">Privacy and files</a>
+      <a href="#keyboard">Keyboard and focus</a>
+    </nav>
+
+    <div class="prose">
+
+      <section id="before">
+        <h2>Before you start</h2>
+        <p>Renvoi is a Windows desktop application for reviewing the citations in a Microsoft Word <code>.docx</code> file. It reads the document and a reference library, proposes a match for each citation, and writes a new Word file with citation fields your reference manager can refresh.</p>
+        <p>It is not a reference manager and it does not format the bibliography. Zotero, EndNote, or Mendeley still does that part through its own Word plugin.</p>
+        <h3>What you need</h3>
+        <ul>
+          <li>Windows 10 or Windows 11, 64-bit.</li>
+          <li>About 400 MB of free disk space for the installed app.</li>
+          <li>Microsoft Word, for opening the linked copy.</li>
+          <li>One library source: Zotero 7 or newer on the same computer, or a RIS file exported from EndNote or Mendeley.</li>
+        </ul>
+        <p>The current release is version 1.0.0. It is free to use and installs per user, so it does not require administrator rights.</p>
+      </section>
+
+      <section id="install">
+        <h2>Install</h2>
+        <ol class="steps-list">
+          <li><strong>Download the installer.</strong> Use the <a href="index.html#download">download section</a> on the home page. The main button opens the latest GitHub release; the direct link is pinned to <code>Renvoi-1.0.0-win64.exe</code>.</li>
+          <li><strong>Check the file if you want certainty.</strong> The SHA-256 of the 1.0.0 installer is published on the home page and in <a href="SHA256.txt">SHA256.txt</a>. Compare it before running the file.</li>
+          <li><strong>Run the installer.</strong> Windows SmartScreen will probably show “Unknown publisher” because this build is not code-signed. Choose <em>More info</em>, then <em>Run anyway</em> only if you are comfortable with that and the checksum matches.</li>
+          <li><strong>Open Renvoi.</strong> The start screen offers a local Zotero connection, a RIS import, or opening a document once a library is available.</li>
+        </ol>
+        <div class="note"><strong>Unsigned build.</strong> Code signing is not in place for 1.0.0. Renvoi will not ask you to disable SmartScreen or Windows Defender, and you should not do so. The checksum is the way to confirm the download.</div>
+      </section>
+
+      <section id="library">
+        <h2>Connect a library</h2>
+        <h3>Zotero on the same computer</h3>
+        <p>Renvoi reads your own Zotero library through Zotero's local API on <code>127.0.0.1:23119</code>. In Zotero, open <strong>Settings → Advanced</strong> and enable <strong>Allow other applications on this computer to communicate with Zotero</strong>. Then choose the local Zotero option in Renvoi.</p>
+        <p>No API key is needed for this path. The local API exposes the library of the account signed in to Zotero on that machine.</p>
+        <h3>A Zotero group library</h3>
+        <p>Group libraries are not exposed by the local API. In Renvoi's <strong>Settings</strong>, open the advanced section and enter your Zotero user ID or group ID plus a read-only API key. Renvoi then reads from <code>api.zotero.org</code> using that key. The key is encrypted with the operating system's credential storage before it is written to disk.</p>
+        <h3>EndNote or Mendeley</h3>
+        <p>Export the references you need as a RIS file, then choose <strong>Import library file</strong> in Renvoi. A RIS import is a snapshot: if you add references later, export and import again. Renvoi does not sync changes back to EndNote or Mendeley.</p>
+        <p>Renvoi reads up to 10,000 items per library load. If a library is larger, the app reports that the read was capped.</p>
+      </section>
+
+      <section id="open">
+        <h2>Open a document</h2>
+        <p>Choose <strong>Open Word file</strong> and select a <code>.docx</code>. Renvoi reads the document text and looks for the reference list inside it. Legacy binary <code>.doc</code> files and PDFs are not supported; save an older Word file as <code>.docx</code> first.</p>
+        <p>Detection covers four common forms:</p>
+        <ul>
+          <li><strong>Parenthetical author–date:</strong> <code>(Smith, 2021)</code></li>
+          <li><strong>Narrative author–date:</strong> <code>Smith (2021)</code> and <code>Smith et al. (2021)</code></li>
+          <li><strong>Numeric:</strong> <code>[3]</code>, including grouped forms such as <code>[3, 5]</code></li>
+          <li><strong>Multi-citation parentheses:</strong> <code>(Smith, 2021; Okafor &amp; Mensah, 2019)</code></li>
+        </ul>
+        <p>If the document has no reference list, author–date citations can still be matched from their author and year. Numeric citations are harder without a list, because the number alone carries no author or title. Review those by hand.</p>
+      </section>
+
+      <section id="review">
+        <h2>Review the queue</h2>
+        <p>The review window has the document on the left and the citation detail on the right. The summary at the top counts total citations, matched references, citations that need review, and the number of library items read.</p>
+        <p>Status colours follow the app, not the site: matched citations are blue, citations that need a decision are amber. The same information is present in the queue table, so colour is never the only signal.</p>
+        <ul>
+          <li><strong>Matched</strong> means Renvoi found a library item above its confidence threshold, or you linked one yourself.</li>
+          <li><strong>Needs review</strong> means no item cleared the threshold. The citation is amber and blocks export until it is resolved.</li>
+          <li><strong>Confidence</strong> is a heuristic score based on author, year, title, and the reference-list entry. It is a suggestion, not a guarantee.</li>
+        </ul>
+        <p>Click a citation in the document or a row in the queue to open its detail. The panel shows the linked item, its DOI and Zotero key, and why the match was suggested.</p>
+      </section>
+
+      <section id="fix">
+        <h2>Fix a match</h2>
+        <ol class="steps-list">
+          <li>Select the amber citation in the document or the queue.</li>
+          <li>Use the search field in the detail panel. Search by author, title, or a distinctive word from the title.</li>
+          <li>Compare the candidates. The item type, year, publication, DOI, and Zotero key are shown so you can tell similar records apart.</li>
+          <li>Choose <strong>Change this match</strong> and select the right item. The citation becomes matched and the amber highlight clears.</li>
+        </ol>
+        <p>A manual link counts as matched even when the automatic score was low. Renvoi does not second-guess a deliberate choice; the review is yours.</p>
+      </section>
+
+      <section id="export">
+        <h2>Choose an export</h2>
+        <p>Export is blocked while any citation is unmatched. When all citations are matched, the banner turns green and the save button becomes available. Choose the engine that matches the plugin you will use afterwards.</p>
+        <h3>Zotero</h3>
+        <p>Writes CSL citation fields that the Zotero Word plugin can refresh. This is the path for a Zotero-based workflow, including a library read from the local API.</p>
+        <h3>Mendeley (legacy Word plugin)</h3>
+        <p>Writes Cite-O-Matic <code>CSL_CITATION</code> fields. The current Mendeley Cite add-in may not recognise these older fields, so use this engine only if your workflow still depends on the legacy plugin.</p>
+        <h3>EndNote</h3>
+        <p>Writes temporary citations in braces. Open the saved copy in Word with EndNote running and run <em>Update Citations and Bibliography</em> to resolve them.</p>
+        <p>In every case, the bibliography is produced by the reference manager's plugin, not by Renvoi.</p>
+      </section>
+
+      <section id="verify">
+        <h2>What “verified” means</h2>
+        <p>Renvoi writes a new file beside the original, then reopens that copy and counts the citation fields it can find. The success message reports the embedded count against the expected count, for example <code>Saved 11/11 zotero citation(s)</code>.</p>
+        <p>Verification confirms that the fields are present and readable. It does not prove that every match is intellectually correct — that is what the review screen is for — and it does not format the bibliography. Open the copy in Word and refresh it with your plugin before submission.</p>
+        <p>The original document is never written to. If the save fails, the original is still exactly as you left it.</p>
+      </section>
+
+      <section id="troubleshooting">
+        <h2>Troubleshooting</h2>
+        <h3>Zotero is open, but Renvoi cannot find it</h3>
+        <p>Enable <strong>Allow other applications on this computer to communicate with Zotero</strong> in Zotero's Advanced settings, then try again. If Zotero is running in a different user account or on another machine, the local API will not be reachable; use the web API path or a RIS export.</p>
+        <h3>My group library is missing</h3>
+        <p>The local API only exposes your personal library. Enter the group ID and a read-only API key in Renvoi's advanced settings to read a group through <code>api.zotero.org</code>.</p>
+        <h3>Numeric citations did not match</h3>
+        <p>Numeric matching depends on the numbered reference list in the document. If the list is missing, numbered differently, or split across sections, link those citations by hand. This is expected behaviour, not a silent success.</p>
+        <h3>Mendeley fields do not refresh</h3>
+        <p>The saved copy uses legacy Cite-O-Matic fields. If you use the newer Mendeley Cite add-in, it may ignore them. Keep a copy of the original and use the Zotero or EndNote path if your workflow allows it.</p>
+        <h3>The installer is blocked by SmartScreen</h3>
+        <p>This build is unsigned. Check the SHA-256, then use <em>More info → Run anyway</em> if you accept the risk. Do not disable SmartScreen or Defender globally.</p>
+        <h3>A very large library was capped</h3>
+        <p>Renvoi reads up to 10,000 items per load. For a larger group library, narrow the collection before export, or accept that some items will not be available to the matcher.</p>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy and files</h2>
+        <p>Renvoi has no account system and no telemetry. Document text and library records stay on your computer. The app makes network requests only when you configure the Zotero web API, and those requests are read-only.</p>
+        <p>Settings are stored in a <code>settings.json</code> file in the app's user-data folder. It contains the Zotero user or group ID, the local-API preference, and an API key encrypted with the operating system's credential storage. The key is never shown back to you after saving.</p>
+        <p>The full policy, including what the website itself does and does not collect, is on the <a href="privacy.html">privacy page</a>.</p>
+      </section>
+
+      <section id="keyboard">
+        <h2>Keyboard and focus</h2>
+        <p>The app uses standard Windows controls. There are no hidden global shortcuts to learn.</p>
+        <div class="kbd-list">
+          <div><span>Move between controls</span><kbd>Tab</kbd></div>
+          <div><span>Move backwards</span><kbd>Shift</kbd> + <kbd>Tab</kbd></div>
+          <div><span>Activate a button or open a list</span><kbd>Enter</kbd> / <kbd>Space</kbd></div>
+          <div><span>Close the Settings dialog</span><kbd>Esc</kbd></div>
+        </div>
+        <p style="margin-top:16px">Focus is visible on every interactive control. If you use a screen reader, the queue table exposes each citation's status and linked reference as text, so the blue and amber highlights are not required to understand the state.</p>
+      </section>
+
+      <section id="more">
+        <h2>Still stuck?</h2>
+        <p>Open an issue on the <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">Renvoi issue tracker</a>. Include the Renvoi version, your Windows version, the library source you used, and the step where the problem appears. Do not attach a manuscript or library export unless you are comfortable making it public.</p>
+        <p>Release history is on the <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases">GitHub releases page</a>.</p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Renvoi home">
+          <img src="assets/icon.svg" alt="" width="34" height="34">
+          <span class="brand-word">Renvoi</span>
+        </a>
+        <p>Citation review for Microsoft Word. Built by Jared Selasie Gallant at GRIMS STUDIO.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="index.html#problem">The problem</a>
+        <a href="index.html#walkthrough">How it works</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#compatibility">Compatibility</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="release-notes-1.0.0.md">Release notes</a>
+        <a href="SHA256.txt">SHA-256 checksum</a>
+        <a href="license.txt">License</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Downloads">
+        <h4>Downloads</h4>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">Latest release</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases">All releases</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">Report an issue</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 GRIMS STUDIO. Renvoi is proprietary software. All rights reserved.</p>
+      <p>Independent tool. Not affiliated with or endorsed by the Zotero project, Elsevier, or Clarivate.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

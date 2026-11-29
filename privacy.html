@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Privacy policy — Renvoi</title>
+<meta name="description" content="How Renvoi handles documents, library records, settings, and network connections. No account, no telemetry, no document upload.">
+<link rel="canonical" href="https://jaredselasiegallant-sudo.github.io/renvoi/privacy.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Renvoi">
+<meta property="og:title" content="Privacy policy — Renvoi">
+<meta property="og:description" content="No account, no telemetry, no document upload. How Renvoi handles your files and library records.">
+<meta property="og:url" content="https://jaredselasiegallant-sudo.github.io/renvoi/privacy.html">
+<meta property="og:image" content="https://jaredselasiegallant-sudo.github.io/renvoi/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1724">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Renvoi home">
+      <img src="assets/icon.svg" alt="" width="34" height="34">
+      <span class="brand-word">Renvoi</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      <a href="index.html#problem">The problem</a>
+      <a href="index.html#walkthrough">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#compatibility">Compatibility</a>
+      <a href="index.html#faq">FAQ</a>
+      <a class="nav-docs" href="docs.html">Documentation</a>
+      <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Privacy</p>
+      <h1>Privacy policy</h1>
+      <p>Renvoi is a desktop tool for reviewing citations in a Word document. It has no account system, no telemetry, and no server that receives your manuscript. This page explains what is read, what is stored, and when the app uses the network.</p>
+      <p class="page-meta">Effective 27 November 2026 · Applies to Renvoi 1.0.0 and this website</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <a href="#summary">Summary</a>
+      <a href="#app">The desktop app</a>
+      <a href="#storage">What is stored</a>
+      <a href="#network">Network connections</a>
+      <a href="#website">This website</a>
+      <a href="#retention">Retention and deletion</a>
+      <a href="#choices">Your choices</a>
+      <a href="#changes">Changes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="prose">
+
+      <section id="summary">
+        <h2>Summary</h2>
+        <ul>
+          <li>Renvoi reads the Word document you choose and the reference library you connect. Both stay on your computer.</li>
+          <li>There is no Renvoi account, no analytics, no crash reporting, and no usage telemetry.</li>
+          <li>The app contacts Zotero only when you use a Zotero library: the local API on your own machine, or <code>api.zotero.org</code> if you configure the optional web API.</li>
+          <li>This website is a static site. It sets no cookies, runs no analytics, and loads no third-party fonts or scripts.</li>
+        </ul>
+      </section>
+
+      <section id="app">
+        <h2>The desktop app</h2>
+        <h3>What Renvoi reads</h3>
+        <p>When you open a <code>.docx</code>, Renvoi reads its text and any reference list inside it in order to detect citations. When you connect a library, it reads item metadata such as authors, titles, years, item types, publication names, DOIs, and Zotero keys. It does not upload the document or the library to Renvoi.</p>
+        <p>When you save, Renvoi writes a new Word file beside the original and reopens that copy to count the citation fields it embedded. The file you opened is not modified.</p>
+
+        <h3>What Renvoi does not do</h3>
+        <ul>
+          <li>It does not create an account or require one.</li>
+          <li>It does not send document text, library records, or usage data to GRIMS STUDIO.</li>
+          <li>It does not include advertising, analytics, or third-party tracking SDKs.</li>
+          <li>It does not modify your Zotero, EndNote, or Mendeley library.</li>
+        </ul>
+      </section>
+
+      <section id="storage">
+        <h2>What is stored</h2>
+        <p>Renvoi stores a small settings file in the application's user-data folder on your computer. It contains:</p>
+        <ul>
+          <li>The Zotero user ID or group ID you entered, if any.</li>
+          <li>Whether the local Zotero API should be used.</li>
+          <li>An optional Zotero web API key, encrypted with the operating system's credential storage before it is written to disk.</li>
+        </ul>
+        <p>The settings file is not synced anywhere by Renvoi. The API key is not displayed again after you save it. Documents, linked copies, and exported reports are written only to locations you choose.</p>
+      </section>
+
+      <section id="network">
+        <h2>Network connections</h2>
+        <p>Renvoi makes network requests only for a Zotero library connection. There are two paths:</p>
+        <ul>
+          <li><strong>Local Zotero.</strong> Requests go to <code>http://127.0.0.1:23119</code>, which is Zotero running on the same computer. This traffic does not leave the machine.</li>
+          <li><strong>Zotero web API.</strong> If you enter a user or group ID and an API key, requests go to <code>https://api.zotero.org</code>. They are read-only item requests. The key is sent to Zotero, not to Renvoi.</li>
+        </ul>
+        <p>No other network endpoint is used by the app. In particular, Renvoi does not contact a Renvoi update service, an analytics service, or a crash-reporting service.</p>
+        <p>If you use a RIS export from EndNote or Mendeley, Renvoi reads the file locally and makes no network request for that library.</p>
+      </section>
+
+      <section id="website">
+        <h2>This website</h2>
+        <p>This is a static website served by GitHub Pages. It does not set cookies, run analytics, or include advertising. The fonts are self-hosted from this domain, and the page loads no third-party scripts.</p>
+        <p>GitHub, as the hosting provider, may process standard request information such as IP address, browser user agent, and the requested URL in its server logs. That processing is governed by GitHub's own privacy statement, not by Renvoi. The site also links to GitHub for downloads and issue reports; visiting those pages is subject to GitHub's terms and privacy policy.</p>
+        <p>The download is hosted as a GitHub release asset. Renvoi does not receive a record of who downloads it.</p>
+      </section>
+
+      <section id="retention">
+        <h2>Retention and deletion</h2>
+        <p>Renvoi keeps its settings file until you delete it or remove the application's user-data folder. Uninstalling the app may leave that folder in place, as is usual for Windows desktop applications. Documents and linked copies remain wherever you saved them; Renvoi does not keep a separate copy.</p>
+        <p>Because Renvoi has no server-side account or database, there is no server-side record of you to delete. To remove local settings, close Renvoi and delete its user-data folder, or remove the settings file inside it.</p>
+      </section>
+
+      <section id="choices">
+        <h2>Your choices</h2>
+        <ul>
+          <li>Use the local Zotero API or a RIS import to keep all library traffic on your computer.</li>
+          <li>Leave the optional web API fields empty if you do not need a group library.</li>
+          <li>Delete the settings file at any time; the app will ask for connection details again.</li>
+          <li>Use the site without JavaScript. The documentation and privacy pages remain readable; the walkthrough shows all four steps as a stacked list.</li>
+        </ul>
+      </section>
+
+      <section id="changes">
+        <h2>Changes</h2>
+        <p>If this policy changes, the effective date at the top of the page will change and the new version will be published here. Material changes will be noted in the release notes for the version that introduces them.</p>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <p>Questions about privacy can be raised on the <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">Renvoi issue tracker</a>. Because the tracker is public, do not include manuscript text, library exports, API keys, or other confidential material in an issue.</p>
+        <p>Renvoi is published by GRIMS STUDIO. It is an independent tool and is not affiliated with or endorsed by the Zotero project, the Corporation for Digital Scholarship, Elsevier, or Clarivate. Zotero, EndNote, and Mendeley are trademarks of their respective owners and are referenced only to describe compatibility.</p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Renvoi home">
+          <img src="assets/icon.svg" alt="" width="34" height="34">
+          <span class="brand-word">Renvoi</span>
+        </a>
+        <p>Citation review for Microsoft Word. Built by Jared Selasie Gallant at GRIMS STUDIO.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="index.html#problem">The problem</a>
+        <a href="index.html#walkthrough">How it works</a>
+        <a href="index.html#features">Features</a>
+        <a href="index.html#compatibility">Compatibility</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="release-notes-1.0.0.md">Release notes</a>
+        <a href="SHA256.txt">SHA-256 checksum</a>
+        <a href="license.txt">License</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Downloads">
+        <h4>Downloads</h4>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">Latest release</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases">All releases</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">Report an issue</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 GRIMS STUDIO. Renvoi is proprietary software. All rights reserved.</p>
+      <p>Independent tool. Not affiliated with or endorsed by the Zotero project, Elsevier, or Clarivate.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

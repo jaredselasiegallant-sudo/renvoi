@@ -14,19 +14,24 @@ source is kept in a separate private repository.
 ## What's in here
 
 ```
-index.html          the whole page
+index.html          landing page
+docs.html           documentation
+privacy.html        privacy policy
 styles.css          all styling (light + dark)
+site.js             menu, walkthrough tabs, reveals, header state
 404.html            not-found page
 favicon.svg/.ico    icons
 apple-touch-icon.png
 assets/             screenshots, WebP + PNG, icon, og-image
+assets/fonts/       self-hosted Inter + Source Serif 4 (OFL)
 SHA256.txt          checksum of the current installer
 license.txt         proprietary licence
 robots.txt          sitemap.xml   .nojekyll
 ```
 
-No build step, no dependencies, no JavaScript, no third-party requests.
-The only font is the system UI font.
+No build step and no dependencies. Fonts are self-hosted Latin subsets; the
+site loads no third-party scripts, fonts, or trackers. JavaScript is limited
+to navigation and the walkthrough; content and documentation work without it.
 
 ## Local preview
 
@@ -46,7 +51,7 @@ GitHub username or organisation, once:
 grep -rl jaredselasiegallant-sudo . --exclude-dir=.git | xargs sed -i 's/jaredselasiegallant-sudo/your-username/g'
 ```
 
-Files affected: `index.html`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`.
+Files affected: `index.html`, `docs.html`, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`.
 
 If you name the repository something other than `renvoi`, also update the
 `/renvoi/` paths in `404.html` and the canonical URLs in `index.html`.
@@ -94,10 +99,10 @@ by hand when the version changes.
 
 ## When you ship a new version
 
-1. Update the version number in `index.html` (hero eyebrow, download card, meta tags, JSON-LD).
+1. Update the version number in `index.html` (hero meta, download card, meta tags, JSON-LD) and `docs.html`.
 2. Replace the screenshots in `assets/` if the UI changed, and regenerate the `.webp` files.
 3. Update `SHA256.txt` and the checksum shown in the download card.
-4. Update `sitemap.xml` `lastmod`.
+4. Update `sitemap.xml` `lastmod` and the effective date on `privacy.html` if the policy changed.
 5. Create the new release with the new installer.
 
 Regenerating WebP from a PNG:
@@ -105,6 +110,10 @@ Regenerating WebP from a PNG:
 ```bash
 ffmpeg -i shot.png -c:v libwebp -quality 80 -compression_level 6 shot.webp
 ```
+
+The fonts are the Latin subsets of Inter (variable, 400–600) and Source Serif 4
+(600), licensed under the SIL Open Font License. Their licence files are in
+`assets/fonts/`.
 
 ## Custom domain later
 
