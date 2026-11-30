@@ -1,1 +1,1 @@
-e227593af09d5c36fce3e7f744b18bfa222897dff17cb05419e4575cdc2f29db  dist/Renvoi-1.0.1-win64.exe
+754ef6c83b0536bc4f18749b2d584fd462641e3b0d7d25d06acb821de59da4e2  dist/Renvoi-1.0.2-win64.exe
