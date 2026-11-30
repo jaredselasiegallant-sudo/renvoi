@@ -80,17 +80,17 @@ committed**. It is attached to a release instead.
 
 Via the web UI: **Releases → Draft a new release**
 
-- Tag: `v1.0.0`
-- Title: `Renvoi 1.0.0`
-- Attach: `Renvoi-1.0.0-win64.exe`
-- Description: paste `release-notes-1.0.0.md`
+- Tag: `v1.0.1`
+- Title: `Renvoi 1.0.1`
+- Attach: `Renvoi-1.0.1-win64.exe`, `Renvoi-1.0.1-win64.exe.blockmap`, and `latest.yml`
+- Description: paste `release-notes-1.0.1.md`
 
 Or with the GitHub CLI:
 
 ```bash
-gh release create v1.0.0 "Renvoi-1.0.0-win64.exe" \
-  --title "Renvoi 1.0.0" \
-  --notes-file release-notes-1.0.0.md
+gh release create v1.0.1 "dist/Renvoi-1.0.1-win64.exe" "dist/Renvoi-1.0.1-win64.exe.blockmap" dist/latest.yml \
+  --title "Renvoi 1.0.1" \
+  --notes-file release-notes-1.0.1.md
 ```
 
 The site's **Download** button points at `releases/latest`, so it follows new
