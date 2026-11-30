@@ -59,7 +59,7 @@
       <p class="eyebrow">Privacy</p>
       <h1>Privacy policy</h1>
       <p>Renvoi is a desktop tool for reviewing citations in a Word document. It has no account system, no telemetry, and no server that receives your manuscript. This page explains what is read, what is stored, and when the app uses the network.</p>
-      <p class="page-meta">Effective 27 November 2026 · Applies to Renvoi 1.0.0 and this website</p>
+      <p class="page-meta">Effective 30 November 2026 · Applies to Renvoi 1.0.1 and this website</p>
     </div>
   </section>
 
@@ -84,7 +84,7 @@
         <ul>
           <li>Renvoi reads the Word document you choose and the reference library you connect. Both stay on your computer.</li>
           <li>There is no Renvoi account, no analytics, no crash reporting, and no usage telemetry.</li>
-          <li>The app contacts Zotero only when you use a Zotero library: the local API on your own machine, or <code>api.zotero.org</code> if you configure the optional web API.</li>
+          <li>The app contacts Zotero when you use a Zotero library, and GitHub to check for app updates. It does not send your document or library records to either.</li>
           <li>This website is a static site. It sets no cookies, runs no analytics, and loads no third-party fonts or scripts.</li>
         </ul>
       </section>
@@ -117,13 +117,13 @@
 
       <section id="network">
         <h2>Network connections</h2>
-        <p>Renvoi makes network requests only for a Zotero library connection. There are two paths:</p>
+        <p>Renvoi makes network requests for a Zotero library connection and for app updates. There are three paths:</p>
         <ul>
           <li><strong>Local Zotero.</strong> Requests go to <code>http://127.0.0.1:23119</code>, which is Zotero running on the same computer. This traffic does not leave the machine.</li>
           <li><strong>Zotero web API.</strong> If you enter a user or group ID and an API key, requests go to <code>https://api.zotero.org</code>. They are read-only item requests. The key is sent to Zotero, not to Renvoi.</li>
+          <li><strong>App updates.</strong> Renvoi asks GitHub (<code>github.com</code> and <code>api.github.com</code>) whether a newer release exists. If one does, it downloads the installer from the release. GitHub receives standard request information such as your IP address, user agent, and the requested release. Renvoi does not send document text, library records, your Zotero key, or a Renvoi account identifier with this request.</li>
         </ul>
-        <p>No other network endpoint is used by the app. In particular, Renvoi does not contact a Renvoi update service, an analytics service, or a crash-reporting service.</p>
-        <p>If you use a RIS export from EndNote or Mendeley, Renvoi reads the file locally and makes no network request for that library.</p>
+        <p>Renvoi does not contact an analytics service or a crash-reporting service. If you use a RIS export from EndNote or Mendeley, Renvoi reads the file locally and makes no network request for that library.</p>
       </section>
 
       <section id="website">
@@ -136,7 +136,7 @@
       <section id="retention">
         <h2>Retention and deletion</h2>
         <p>Renvoi keeps its settings file until you delete it or remove the application's user-data folder. Uninstalling the app may leave that folder in place, as is usual for Windows desktop applications. Documents and linked copies remain wherever you saved them; Renvoi does not keep a separate copy.</p>
-        <p>Because Renvoi has no server-side account or database, there is no server-side record of you to delete. To remove local settings, close Renvoi and delete its user-data folder, or remove the settings file inside it.</p>
+        <p>Because Renvoi has no server-side account or database, there is no server-side record of you to delete. Update checks write a local log in the app's user-data folder; that log is not uploaded. To remove local settings and logs, close Renvoi and delete its user-data folder, or remove the settings and log files inside it.</p>
       </section>
 
       <section id="choices">
