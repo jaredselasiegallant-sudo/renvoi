@@ -16,7 +16,7 @@ This build is not code-signed, so SmartScreen may show “Unknown publisher”. 
 SHA-256 of `Renvoi-1.1.0-win64.exe`:
 
 ```
-dc32104e0a920a58ad37c4a7c328c81c1f650b492fdaf04ba65c447f8b18b176
+a8a7da7706590e731de9cbe793d8ad0a57b7e5d95c810a12bcbb6c5c113a37f3
 ```
 
 Renvoi is an independent tool. Not affiliated with or endorsed by the Zotero project, Elsevier, or Clarivate.
