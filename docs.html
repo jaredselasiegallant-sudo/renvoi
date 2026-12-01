@@ -59,7 +59,7 @@
       <p class="eyebrow">Documentation</p>
       <h1>Using Renvoi</h1>
       <p>Install the app, connect the library you already use, and take a Word document from an unlinked draft to a verified copy. This page covers the whole path, including the parts that usually need a second look.</p>
-      <p class="page-meta">Version 1.0.2 · Updated 30 November 2026</p>
+      <p class="page-meta">Version 1.1.0 · Updated 1 December 2026</p>
     </div>
   </section>
 
@@ -92,19 +92,19 @@
           <li>Microsoft Word, for opening the linked copy.</li>
           <li>One library source: Zotero 7 or newer on the same computer, or a RIS file exported from EndNote or Mendeley.</li>
         </ul>
-        <p>The current release is version 1.0.2. It is free to use and installs per user, so it does not require administrator rights.</p>
+        <p>The current release is version 1.1.0. It is free to use and installs per user, so it does not require administrator rights.</p>
       </section>
 
       <section id="install">
         <h2>Install</h2>
         <ol class="steps-list">
-          <li><strong>Download the installer.</strong> Use the <a href="index.html#download">download section</a> on the home page. The main button opens the latest GitHub release; the direct link is pinned to <code>Renvoi-1.0.2-win64.exe</code>.</li>
-          <li><strong>Check the file if you want certainty.</strong> The SHA-256 of the 1.0.2 installer is published on the home page and in <a href="SHA256.txt">SHA256.txt</a>. Compare it before running the file.</li>
+          <li><strong>Download the installer.</strong> Use the <a href="index.html#download">download section</a> on the home page. The main button opens the latest GitHub release; the direct link is pinned to <code>Renvoi-1.1.0-win64.exe</code>.</li>
+          <li><strong>Check the file if you want certainty.</strong> The SHA-256 of the 1.1.0 installer is published on the home page and in <a href="SHA256.txt">SHA256.txt</a>. Compare it before running the file.</li>
           <li><strong>Run the installer.</strong> Windows SmartScreen will probably show “Unknown publisher” because this build is not code-signed. Choose <em>More info</em>, then <em>Run anyway</em> only if you are comfortable with that and the checksum matches.</li>
           <li><strong>Open Renvoi.</strong> The start screen offers a local Zotero connection, a RIS import, or opening a document once a library is available.</li>
           <li><strong>Let future versions update themselves.</strong> From 1.0.1 onward, Renvoi checks GitHub for a newer release shortly after launch and every six hours. It downloads the update in the background and shows a <strong>Restart to update</strong> banner when it is ready. You can also check manually from <strong>Settings → App updates</strong>. The first updater-enabled release, 1.0.1, had to be installed by hand once; later releases update themselves.</li>
         </ol>
-        <div class="note"><strong>Unsigned build.</strong> Code signing is not in place for 1.0.2. Renvoi will not ask you to disable SmartScreen or Windows Defender, and you should not do so. The checksum is the way to confirm the download.</div>
+        <div class="note"><strong>Unsigned build.</strong> Code signing is not in place for 1.1.0. Renvoi will not ask you to disable SmartScreen or Windows Defender, and you should not do so. The checksum is the way to confirm the download.</div>
       </section>
 
       <section id="library">
@@ -112,11 +112,12 @@
         <h3>Zotero on the same computer</h3>
         <p>Renvoi reads your own Zotero library through Zotero's local API on <code>127.0.0.1:23119</code>. In Zotero, open <strong>Settings → Advanced</strong> and enable <strong>Allow other applications on this computer to communicate with Zotero</strong>. Then choose the local Zotero option in Renvoi.</p>
         <p>No API key is needed for this path. The local API exposes the library of the account signed in to Zotero on that machine.</p>
+        <p>If Zotero is closed, Renvoi can read <code>zotero.sqlite</code> directly from your Zotero data folder. This offline path is read-only, needs no network connection, and keeps a searchable cache in Renvoi's user-data folder. You can point Renvoi at the folder in <strong>Settings</strong>; it also tries to detect the usual location automatically.</p>
         <h3>A Zotero group library</h3>
         <p>Group libraries are not exposed by the local API. In Renvoi's <strong>Settings</strong>, open the advanced section and enter your Zotero user ID or group ID plus a read-only API key. Renvoi then reads from <code>api.zotero.org</code> using that key. The key is encrypted with the operating system's credential storage before it is written to disk.</p>
         <h3>EndNote or Mendeley</h3>
         <p>Export the references you need as a RIS file, then choose <strong>Import library file</strong> in Renvoi. A RIS import is a snapshot: if you add references later, export and import again. Renvoi does not sync changes back to EndNote or Mendeley.</p>
-        <p>Renvoi reads up to 10,000 items per library load. If a library is larger, the app reports that the read was capped.</p>
+        <p>Live and web library reads are capped at 10,000 items per load; if a library is larger, the app reports that the read was capped. The offline cache reads the full local database.</p>
       </section>
 
       <section id="open">
@@ -244,7 +245,7 @@
         <h4>Resources</h4>
         <a href="docs.html">Documentation</a>
         <a href="privacy.html">Privacy policy</a>
-        <a href="release-notes-1.0.2.md">Release notes</a>
+        <a href="release-notes-1.1.0.md">Release notes</a>
         <a href="SHA256.txt">SHA-256 checksum</a>
         <a href="license.txt">License</a>
       </nav>
