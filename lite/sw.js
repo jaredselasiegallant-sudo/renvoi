@@ -1,4 +1,4 @@
-const VERSION = '1.1.0-20261203123415';
+const VERSION = '1.1.0-20261203133118';
 const CACHE = `renvoi-lite-${VERSION}`;
 const SHELL = [
   './',
@@ -19,12 +19,13 @@ const SHELL = [
 ];
 
 self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE)
-      .then(cache => cache.addAll(SHELL))
-      .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting()),
-  );
+  // Cache each file on its own so one missing asset cannot leave the whole
+  // offline shell empty (addAll is all-or-nothing).
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(SHELL.map(url => cache.add(url)));
+    await self.skipWaiting();
+  })());
 });
 
 self.addEventListener('activate', event => {
