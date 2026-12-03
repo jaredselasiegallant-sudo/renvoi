@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Renvoi Lite — citation review in the browser</title>
+  <meta name="description" content="Check Word citations against a Zotero, RIS, or BibTeX library. Runs entirely in your browser.">
+  <meta name="theme-color" content="#f5f1e7">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="assets/components.css">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button id="railToggle" class="icon-btn" type="button" aria-label="Toggle library" title="Library">
+        <span data-icon="menu"></span>
+      </button>
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">R</div>
+        <div class="brand-text">
+          <strong>Renvoi</strong>
+          <span>Lite · browser edition</span>
+        </div>
+      </div>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <span id="sourcePill" class="pill source-pill hidden"></span>
+        <button id="installBtn" class="btn btn-secondary btn-sm hidden" type="button">
+          <span data-icon="install"></span> Install
+        </button>
+        <button id="paletteBtn" class="btn btn-ghost btn-sm" type="button" title="Command palette (Ctrl+K)">
+          <span data-icon="command"></span> <span class="kbd">K</span>
+        </button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="Settings" title="Settings">
+          <span data-icon="settings"></span>
+        </button>
+      </div>
+    </header>
+
+    <section id="welcome" class="welcome">
+      <div class="welcome-inner">
+        <div class="welcome-head">
+          <p class="eyebrow">Browser edition · no install</p>
+          <h1>Check Word citations against your library.</h1>
+          <p>
+            Renvoi Lite finds every citation in a document, matches it to your
+            references, and writes verifiable citation fields into a new
+            <span class="mono">.docx</span>. Everything runs in this tab. No account,
+            no upload, no local Zotero database.
+          </p>
+        </div>
+
+        <div class="welcome-grid">
+          <article class="import-card">
+            <div class="import-card-icon"><span data-icon="upload"></span></div>
+            <h2>Import RIS or BibTeX</h2>
+            <p>Export from Zotero, EndNote, Mendeley, or any reference manager. The file is read locally and stays in this browser.</p>
+            <button class="btn btn-primary btn-block" type="button" data-action="import-file">
+              <span data-icon="upload"></span> Choose a file
+            </button>
+          </article>
+
+          <article class="import-card">
+            <div class="import-card-icon"><span data-icon="globe"></span></div>
+            <h2>Connect Zotero</h2>
+            <p>Use a read-only API key to load a user or group library directly from Zotero. Read-only access is enough.</p>
+            <button class="btn btn-secondary btn-block" type="button" data-action="connect-zotero">
+              <span data-icon="key"></span> Add API key
+            </button>
+          </article>
+
+          <article class="import-card">
+            <div class="import-card-icon"><span data-icon="file"></span></div>
+            <h2>Open a document</h2>
+            <p>Start with an existing Word file, or paste text in the workspace. You need a library first to match against.</p>
+            <button class="btn btn-secondary btn-block" type="button" data-action="open-docx">
+              <span data-icon="file"></span> Open .docx
+            </button>
+          </article>
+        </div>
+
+        <div class="welcome-alt">
+          <div class="import-card-icon"><span data-icon="info"></span></div>
+          <div class="grow">
+            <h3>What Lite deliberately does not do</h3>
+            <p>
+              It cannot read your local <span class="mono">zotero.sqlite</span>, use the
+              Zotero local API, or write back to Zotero. For offline libraries, PDF
+              attachments, and Word integration, use the desktop app.
+            </p>
+          </div>
+          <a class="btn btn-ghost" href="../index.html">Desktop app</a>
+        </div>
+
+        <div class="welcome-foot">
+          <span><span data-icon="shield"></span> Library data stays in this browser</span>
+          <span><span data-icon="check"></span> No analytics or telemetry</span>
+          <span><span data-icon="check"></span> Export is verified before download</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="workspace" class="layout hidden">
+      <aside class="rail" id="rail" aria-label="Library">
+        <div class="rail-section">
+          <div class="rail-head">
+            <span class="eyebrow">Library</span>
+            <button id="libraryMenuBtn" class="icon-btn" type="button" aria-label="Re-match citations" title="Re-match citations">
+              <span data-icon="refresh"></span>
+            </button>
+          </div>
+          <div class="row-between">
+            <div style="min-width:0">
+              <div id="libraryName" class="truncate" style="font-weight:600">No library yet</div>
+              <div id="libraryMeta" class="muted" style="font-size:var(--text-xs)">Import references to begin</div>
+            </div>
+            <span id="libraryCount" class="pill">0</span>
+          </div>
+          <div class="wrap-gap" style="margin-top:var(--s-3)">
+            <button class="btn btn-secondary btn-sm" type="button" data-action="import-file">
+              <span data-icon="plus"></span> Import
+            </button>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="connect-zotero">
+              <span data-icon="globe"></span> Zotero
+            </button>
+          </div>
+        </div>
+
+        <div class="rail-section">
+          <div class="search">
+            <span data-icon="search"></span>
+            <input id="librarySearch" class="input" type="search" placeholder="Search title, author, year" autocomplete="off" aria-label="Search library">
+          </div>
+        </div>
+
+        <div class="rail-grow">
+          <div id="libraryList" class="rail-list" role="listbox" aria-label="Library items"></div>
+        </div>
+
+        <div class="rail-foot">
+          Stored on this device only. Clearing browser data removes the imported library.
+        </div>
+      </aside>
+
+      <main class="main">
+        <div class="toolbar">
+          <button id="queueToggle" class="icon-btn" type="button" aria-label="Toggle citation queue" title="Citation queue">
+            <span data-icon="layers"></span>
+          </button>
+          <div class="segmented" role="tablist" aria-label="Document view">
+            <button id="tabEdit" type="button" role="tab" aria-selected="true">Edit text</button>
+            <button id="tabReview" type="button" role="tab" aria-selected="false">Review</button>
+          </div>
+          <div class="wrap-gap" id="summaryPills">
+            <span class="pill" id="pillDetected">0 citations</span>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="toolbar-group">
+            <label class="eyebrow" for="engineSelect">Engine</label>
+            <select id="engineSelect" class="select" style="width:auto;min-width:132px">
+              <option value="zotero">Zotero</option>
+              <option value="mendeley">Mendeley</option>
+              <option value="endnote">EndNote</option>
+            </select>
+            <button id="openDocxBtn" class="btn btn-secondary btn-sm" type="button">
+              <span data-icon="file"></span> Open
+            </button>
+            <button id="exportBtn" class="btn btn-primary btn-sm" type="button" disabled>
+              <span data-icon="download"></span> Export
+            </button>
+          </div>
+        </div>
+
+        <div class="stage">
+          <section class="doc-pane" aria-label="Document">
+            <div class="doc-pane-head">
+              <div style="min-width:0">
+                <div id="docName" class="truncate" style="font-weight:600;font-size:var(--text-xs)">Untitled document</div>
+                <div id="docMeta" class="muted" style="font-size:var(--text-2xs)">Paste text to detect citations</div>
+              </div>
+              <span id="docStatePill" class="pill">Draft</span>
+            </div>
+            <div class="doc-scroll">
+              <textarea id="docEditor" class="doc-editor" spellcheck="true" aria-label="Document text"
+                placeholder="Paste the text of your document here. Renvoi will find citations like (Smith, 2021) or [1, 3]."></textarea>
+              <div id="manuscript" class="manuscript hidden" aria-label="Document with citations highlighted"></div>
+            </div>
+          </section>
+
+          <aside class="queue-pane" id="queuePane" aria-label="Citation queue">
+            <div class="queue-head">
+              <h2>Citations</h2>
+              <div class="segmented" role="tablist" aria-label="Filter citations">
+                <button type="button" data-filter="all" aria-selected="true">All</button>
+                <button type="button" data-filter="unmatched" aria-selected="false">Unmatched</button>
+              </div>
+            </div>
+            <div id="queueList" class="queue-list"></div>
+            <div class="queue-foot">
+              <div class="row-between">
+                <span id="queueSummary" class="muted" style="font-size:var(--text-xs)">No citations yet</span>
+                <button id="matchAllBtn" class="btn btn-ghost btn-sm" type="button" disabled>Match all</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Zotero import -->
+  <dialog id="importDialog">
+    <form method="dialog" id="importForm">
+      <div class="dialog-head">
+        <p class="eyebrow">Read-only connection</p>
+        <h2 style="margin-top:6px">Connect a Zotero library</h2>
+        <p class="muted" style="margin-top:8px;font-size:var(--text-xs)">
+          Create a key at zotero.org/settings/keys with read access. The key is stored in this
+          browser and sent only to api.zotero.org.
+        </p>
+      </div>
+      <div class="dialog-body stack">
+        <div class="field">
+          <label for="zoteroType">Library type</label>
+          <select id="zoteroType" class="select">
+            <option value="user">My library (user)</option>
+            <option value="group">Group library</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="zoteroId" id="zoteroIdLabel">Zotero user ID</label>
+          <input id="zoteroId" class="input" inputmode="numeric" placeholder="e.g. 1234567" autocomplete="off">
+          <p class="field-hint" id="zoteroIdHint">Find it at zotero.org/settings/keys under “Your user ID”.</p>
+        </div>
+        <div class="field">
+          <label for="zoteroKey">API key</label>
+          <input id="zoteroKey" class="input" type="password" placeholder="Paste the key" autocomplete="off" spellcheck="false">
+          <p class="field-hint">Read-only keys are enough. Leave blank for a public group library.</p>
+        </div>
+        <div class="field">
+          <label for="zoteroLibraryMsg" class="sr-only">Status</label>
+          <p id="zoteroLibraryMsg" class="field-error hidden"></p>
+        </div>
+      </div>
+      <div class="dialog-foot">
+        <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+        <button class="btn btn-primary" type="submit" id="zoteroSubmit">
+          <span data-icon="globe"></span> Load library
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settingsDialog">
+    <div class="dialog-head">
+      <p class="eyebrow">Renvoi Lite</p>
+      <h2 style="margin-top:6px">Settings</h2>
+    </div>
+    <div class="dialog-body stack">
+      <div class="inset panel-body">
+        <div class="stack-sm">
+          <strong style="font-size:var(--text-sm)">Privacy</strong>
+          <p class="muted" style="font-size:var(--text-xs);line-height:1.6">
+            Your library, API key, and document text are stored in this browser only.
+            The only network request Renvoi Lite makes is to api.zotero.org, and only
+            when you load a Zotero library.
+          </p>
+        </div>
+      </div>
+      <div class="field">
+        <label for="settingsEngine">Default export engine</label>
+        <select id="settingsEngine" class="select">
+          <option value="zotero">Zotero</option>
+          <option value="mendeley">Mendeley</option>
+          <option value="endnote">EndNote</option>
+        </select>
+      </div>
+      <div class="row-between">
+        <div>
+          <strong style="font-size:var(--text-sm)">Installed app</strong>
+          <p class="muted" style="font-size:var(--text-xs)">Install Renvoi Lite for its own window and offline shell.</p>
+        </div>
+        <button id="settingsInstallBtn" class="btn btn-secondary btn-sm" type="button">Install</button>
+      </div>
+      <hr class="rule">
+      <div class="row-between">
+        <div>
+          <strong style="font-size:var(--text-sm)">Clear local data</strong>
+          <p class="muted" style="font-size:var(--text-xs)">Removes the library, API key, and document draft from this browser.</p>
+        </div>
+        <button id="clearDataBtn" class="btn btn-danger btn-sm" type="button">Clear</button>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-primary" type="button" data-close>Done</button>
+    </div>
+  </dialog>
+
+  <!-- Reassign a citation -->
+  <dialog id="assignDialog">
+    <div class="dialog-head">
+      <p class="eyebrow">Link citation</p>
+      <h2 style="margin-top:6px" id="assignTitle">Choose a reference</h2>
+      <p class="muted" style="margin-top:8px;font-size:var(--text-xs)" id="assignRaw"></p>
+    </div>
+    <div class="dialog-body stack">
+      <div class="search">
+        <span data-icon="search"></span>
+        <input id="assignSearch" class="input" type="search" placeholder="Search the library" autocomplete="off">
+      </div>
+      <div id="assignResults" class="inset" style="max-height:320px;overflow:auto"></div>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-secondary" type="button" id="assignClear">Mark unmatched</button>
+    </div>
+  </dialog>
+
+  <!-- Export -->
+  <dialog id="exportDialog">
+    <div class="dialog-head">
+      <p class="eyebrow">Verified export</p>
+      <h2 style="margin-top:6px">Write citation fields</h2>
+    </div>
+    <div class="dialog-body stack">
+      <div class="inset panel-body">
+        <div class="row-between">
+          <span class="muted" style="font-size:var(--text-xs)">Citations to embed</span>
+          <strong id="exportCount">0</strong>
+        </div>
+        <div class="row-between" style="margin-top:8px">
+          <span class="muted" style="font-size:var(--text-xs)">Engine</span>
+          <strong id="exportEngine">Zotero</strong>
+        </div>
+        <div class="row-between" style="margin-top:8px">
+          <span class="muted" style="font-size:var(--text-xs)">Output file</span>
+          <strong id="exportName" class="truncate" style="max-width:240px">document.docx</strong>
+        </div>
+      </div>
+      <p class="muted" style="font-size:var(--text-xs);line-height:1.6">
+        Renvoi writes the fields into a copy of the document, verifies every citation
+        before it finishes, and only then downloads the result. The original file is
+        never modified.
+      </p>
+      <p id="exportError" class="field-error hidden"></p>
+    </div>
+    <div class="dialog-foot">
+      <button class="btn btn-ghost" type="button" data-close>Cancel</button>
+      <button class="btn btn-primary" type="button" id="exportConfirm">
+        <span data-icon="download"></span> Export and download
+      </button>
+    </div>
+  </dialog>
+
+  <!-- Command palette -->
+  <dialog id="paletteDialog">
+    <div class="dialog-body" style="padding-top:var(--s-4)">
+      <div class="search">
+        <span data-icon="search"></span>
+        <input id="paletteInput" class="input" type="search" placeholder="Search library or run a command" autocomplete="off">
+      </div>
+      <div id="paletteResults" style="margin-top:var(--s-3);max-height:360px;overflow:auto"></div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" aria-live="polite"></div>
+  <input id="fileInput" type="file" class="hidden" accept=".ris,.bib,.bibtex,.txt,.docx" multiple>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>

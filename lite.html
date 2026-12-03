@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Renvoi Lite — citation review in the browser</title>
+<meta name="description" content="Renvoi Lite checks Word citations against a RIS, BibTeX, or Zotero web library entirely in your browser. No install, no account, no local database.">
+<link rel="canonical" href="https://jaredselasiegallant-sudo.github.io/renvoi/lite.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Renvoi">
+<meta property="og:title" content="Renvoi Lite — citation review in the browser">
+<meta property="og:description" content="Import RIS, BibTeX, or a read-only Zotero library and export a verified Word file, entirely in the browser.">
+<meta property="og:url" content="https://jaredselasiegallant-sudo.github.io/renvoi/lite.html">
+<meta property="og:image" content="https://jaredselasiegallant-sudo.github.io/renvoi/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f1e7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0b1724">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-600-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="styles.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header" data-header>
+  <div class="wrap header-inner">
+    <a class="brand" href="./" aria-label="Renvoi home">
+      <img src="assets/icon.svg" alt="" width="34" height="34">
+      <span class="brand-word">Renvoi</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu" data-menu-toggle>
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary" data-nav>
+      <a href="index.html#problem">The problem</a>
+      <a href="index.html#walkthrough">How it works</a>
+      <a href="index.html#features">Features</a>
+      <a href="docs.html">Documentation</a>
+      <a class="nav-docs" href="lite.html" aria-current="page">Browser edition</a>
+      <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="eyebrow">Browser edition</p>
+      <h1>Renvoi Lite</h1>
+      <p>The same citation review, without an installer. Import a RIS or BibTeX file, or connect a read-only Zotero library, then export a verified Word document. Everything runs in the tab.</p>
+      <p><a class="btn btn-primary" href="lite/">Open Renvoi Lite</a></p>
+      <p class="page-meta">Version 1.0.0 (lite) · No install · No account</p>
+    </div>
+  </section>
+
+  <div class="wrap doc-layout">
+    <nav class="toc" aria-label="On this page">
+      <h2>On this page</h2>
+      <a href="#what">What it does</a>
+      <a href="#limits">What it does not do</a>
+      <a href="#install">Install as an app</a>
+      <a href="#browsers">Browser support</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#try">Try it</a>
+    </nav>
+
+    <div class="prose">
+
+      <section id="what">
+        <h2>What it does</h2>
+        <ul>
+          <li><strong>Imports RIS and BibTeX.</strong> Export from Zotero, EndNote, Mendeley, or any reference manager. The file is parsed in the browser and never uploaded.</li>
+          <li><strong>Connects a Zotero web library.</strong> Enter a numeric user or group ID and a read-only API key. Lite reads from <code>api.zotero.org</code>; it never needs the Zotero desktop app.</li>
+          <li><strong>Finds citations in your document.</strong> Paste text or open a <code>.docx</code>. Author–year citations like <code>(Smith, 2021)</code> and numeric citations like <code>[1, 3]</code> are both detected.</li>
+          <li><strong>Matches and reviews.</strong> Each citation gets a confidence score. Anything unmatched is held back until you link it or mark it.</li>
+          <li><strong>Exports a verified copy.</strong> Lite writes Zotero, Mendeley, or EndNote citation fields into a copy of the document, verifies every field, and only then downloads the file.</li>
+        </ul>
+      </section>
+
+      <section id="limits">
+        <h2>What it deliberately does not do</h2>
+        <p>Lite is a companion to the desktop app, not a replacement. It cannot:</p>
+        <ul>
+          <li>read your local <code>zotero.sqlite</code> or use Zotero's local API on <code>127.0.0.1:23119</code>;</li>
+          <li>open or manage PDF attachments;</li>
+          <li>write anything back to Zotero, EndNote, or Mendeley;</li>
+          <li>verify the finished file from inside Word.</li>
+        </ul>
+        <p>If you need any of those, use the <a href="index.html">Windows desktop app</a>. The desktop app is the full product; Lite is for machines where you cannot install software, or where you only need a quick review.</p>
+      </section>
+
+      <section id="install">
+        <h2>Install it as an app</h2>
+        <p>Renvoi Lite works as a normal website. On Chrome or Edge you can also install it for its own window, a Start Menu entry, and an offline app shell.</p>
+        <ol class="steps-list">
+          <li>Open <a href="lite/">Renvoi Lite</a> in Chrome or Edge.</li>
+          <li>Use the <strong>Install</strong> button in the header, or the install icon in the address bar.</li>
+          <li>Launch it from the Start Menu like any other app. Updates are applied the next time you open it while online.</li>
+        </ol>
+        <div class="note"><strong>Why install?</strong> An installed PWA opens in its own window and avoids the “unknown publisher” prompt that an unsigned Windows installer shows. It does not give Lite access to your local Zotero database.</div>
+      </section>
+
+      <section id="browsers">
+        <h2>Browser support</h2>
+        <ul>
+          <li><strong>Chrome and Edge:</strong> full support, including install and offline use.</li>
+          <li><strong>Firefox:</strong> the full review workflow works as a website; installing as an app is not supported.</li>
+          <li><strong>Safari:</strong> the review workflow works, but the install experience differs and is not tested to the same level.</li>
+        </ul>
+      </section>
+
+      <section id="privacy">
+        <h2>Privacy</h2>
+        <p>Your library, API key, and document text are stored in this browser's local storage. They are not sent to GRIMS STUDIO and there is no analytics or telemetry. The only network request the app makes is to <code>api.zotero.org</code>, and only when you choose to load a Zotero library.</p>
+        <p>The API key is kept in browser storage rather than the operating system's credential store, which is a weaker guarantee than the desktop app. Use a read-only key and revoke it in Zotero when you are finished.</p>
+        <p>See the <a href="privacy.html">privacy policy</a> for the full description.</p>
+      </section>
+
+      <section id="try">
+        <h2>Try it</h2>
+        <p><a class="btn btn-primary" href="lite/">Open Renvoi Lite</a> &nbsp; <a class="btn btn-secondary" href="docs.html">Read the documentation</a></p>
+      </section>
+
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="./" aria-label="Renvoi home">
+          <img src="assets/icon.svg" alt="" width="34" height="34">
+          <span class="brand-word">Renvoi</span>
+        </a>
+        <p>Citation review for Microsoft Word. Built by Jared Selasie Gallant at GRIMS STUDIO.</p>
+      </div>
+
+      <nav class="footer-col" aria-label="Product">
+        <h4>Product</h4>
+        <a href="index.html#problem">The problem</a>
+        <a href="index.html#walkthrough">How it works</a>
+        <a href="index.html#features">Features</a>
+        <a href="lite.html">Browser edition</a>
+        <a href="index.html#faq">FAQ</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Resources">
+        <h4>Resources</h4>
+        <a href="docs.html">Documentation</a>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="release-notes-1.1.0.md">Release notes</a>
+        <a href="SHA256.txt">SHA-256 checksum</a>
+        <a href="license.txt">License</a>
+      </nav>
+
+      <nav class="footer-col" aria-label="Downloads">
+        <h4>Downloads</h4>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases/latest">Latest release</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/releases">All releases</a>
+        <a href="https://github.com/jaredselasiegallant-sudo/renvoi/issues/new">Report an issue</a>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 GRIMS STUDIO. Renvoi is proprietary software. All rights reserved.</p>
+      <p>Independent tool. Not affiliated with or endorsed by the Zotero project, Elsevier, or Clarivate.</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

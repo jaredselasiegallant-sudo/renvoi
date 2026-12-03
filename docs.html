@@ -46,6 +46,7 @@
       <a href="index.html#features">Features</a>
       <a href="index.html#compatibility">Compatibility</a>
       <a href="index.html#faq">FAQ</a>
+      <a href="lite.html">Browser edition</a>
       <a class="nav-docs" href="docs.html" aria-current="page">Documentation</a>
       <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
     </nav>
@@ -74,6 +75,7 @@
       <a href="#fix">Fix a match</a>
       <a href="#export">Choose an export</a>
       <a href="#verify">What “verified” means</a>
+      <a href="#lite">Renvoi Lite (browser)</a>
       <a href="#troubleshooting">Troubleshooting</a>
       <a href="#privacy">Privacy and files</a>
       <a href="#keyboard">Keyboard and focus</a>
@@ -173,6 +175,23 @@
         <p>Renvoi writes a new file beside the original, then reopens that copy and counts the citation fields it can find. The success message reports the embedded count against the expected count, for example <code>Saved 11/11 zotero citation(s)</code>.</p>
         <p>Verification confirms that the fields are present and readable. It does not prove that every match is intellectually correct — that is what the review screen is for — and it does not format the bibliography. Open the copy in Word and refresh it with your plugin before submission.</p>
         <p>The original document is never written to. If the save fails, the original is still exactly as you left it.</p>
+      </section>
+
+      <section id="lite">
+        <h2>Renvoi Lite (browser)</h2>
+        <p><a href="lite.html">Renvoi Lite</a> is a separate, browser-based edition. It performs the same detect → match → review → verified export loop, but it has no installer and no access to your local Zotero database.</p>
+        <h3>Importing a library into Lite</h3>
+        <p>Choose a <code>.ris</code> or <code>.bib</code> export, or connect a Zotero user or group library with a read-only API key. Lite reads from <code>api.zotero.org</code> and stores the result in this browser. A Lite import is a snapshot: re-import after changing the library.</p>
+        <h3>Documents in Lite</h3>
+        <p>Paste text or open a <code>.docx</code>. If you open a Word file, Lite keeps a copy in memory and embeds citation fields into that copy before download. If you paste text, Lite builds a clean Word file for you. Either way, the verification step runs before the file is offered.</p>
+        <h3>What Lite cannot do</h3>
+        <ul>
+          <li>Read <code>zotero.sqlite</code> or use the Zotero local API.</li>
+          <li>Open or manage attachments.</li>
+          <li>Write citations back to Zotero, EndNote, or Mendeley.</li>
+          <li>Verify the finished file from inside Word.</li>
+        </ul>
+        <p>Use the desktop app when you need any of those, or when you want to work entirely offline with a full local library.</p>
       </section>
 
       <section id="troubleshooting">

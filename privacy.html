@@ -46,6 +46,7 @@
       <a href="index.html#features">Features</a>
       <a href="index.html#compatibility">Compatibility</a>
       <a href="index.html#faq">FAQ</a>
+      <a href="lite.html">Browser edition</a>
       <a class="nav-docs" href="docs.html">Documentation</a>
       <a class="btn btn-primary btn-sm" href="index.html#download">Download</a>
     </nav>
@@ -68,6 +69,7 @@
       <h2>On this page</h2>
       <a href="#summary">Summary</a>
       <a href="#app">The desktop app</a>
+      <a href="#lite">Renvoi Lite</a>
       <a href="#storage">What is stored</a>
       <a href="#network">Network connections</a>
       <a href="#website">This website</a>
@@ -102,6 +104,14 @@
           <li>It does not include advertising, analytics, or third-party tracking SDKs.</li>
           <li>It does not modify your Zotero, EndNote, or Mendeley library.</li>
         </ul>
+      </section>
+
+      <section id="lite">
+        <h2>Renvoi Lite (browser)</h2>
+        <p><a href="lite.html">Renvoi Lite</a> runs entirely in your browser. It has no account, no backend, and no telemetry. The library you import, any Zotero API key you enter, and your document draft are stored in the browser's local storage (IndexedDB) on that device. They are not sent to GRIMS STUDIO.</p>
+        <p>The only network request Lite makes is to <code>api.zotero.org</code>, and only when you choose to load a Zotero library. The API key is sent as a request header to that host and is not included in the URL.</p>
+        <p>Unlike the desktop app, Lite stores the API key in browser storage rather than the operating system's credential store. Browser storage is readable by anything running in the same origin, so use a read-only key and revoke it in your Zotero account when you no longer need it. Clearing site data removes the key, the imported library, and the draft.</p>
+        <p>Lite cannot read <code>zotero.sqlite</code>, use the Zotero local API, open attachments, or write to your reference library.</p>
       </section>
 
       <section id="storage">
