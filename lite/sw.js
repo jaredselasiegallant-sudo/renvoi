@@ -1,4 +1,4 @@
-const VERSION = '1.1.0-20261207114825';
+const VERSION = '1.1.0-20261207133315';
 const CACHE = `renvoi-lite-${VERSION}`;
 const SHELL = [
   './',
