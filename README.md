@@ -15,6 +15,7 @@ source is kept in a separate private repository.
 
 ```
 index.html          landing page
+support.html        optional GitHub Sponsors page
 docs.html           documentation
 privacy.html        privacy policy
 styles.css          all styling (light + dark)
@@ -51,7 +52,7 @@ GitHub username or organisation, once:
 grep -rl jaredselasiegallant-sudo . --exclude-dir=.git | xargs sed -i 's/jaredselasiegallant-sudo/your-username/g'
 ```
 
-Files affected: `index.html`, `docs.html`, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`.
+Files affected: `index.html`, `support.html`, `docs.html`, `privacy.html`, `404.html`, `robots.txt`, `sitemap.xml`, `README.md`.
 
 If you name the repository something other than `renvoi`, also update the
 `/renvoi/` paths in `404.html` and the canonical URLs in `index.html`.
